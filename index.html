@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SAMZ TOOLS - Multi-Tools, Portofolio & Donasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Identity Services SDK (1-Click Google Sign-In) -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #090d16;
+            color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .portrait-shell {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #0f172a 0%, #090d16 100%);
+            border-left: 1px solid rgba(255,255,255,0.06);
+            border-right: 1px solid rgba(255,255,255,0.06);
+            position: relative;
+            padding-bottom: 92px;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
+
+<div class="portrait-shell shadow-2xl">
+    <!-- Top Sticky Header -->
+    <header class="sticky top-0 z-30 glass-card px-4 py-3.5 flex items-center justify-between border-b border-slate-800/80">
+        <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center font-extrabold text-white shadow-lg shadow-indigo-500/30">
+                ST
+            </div>
+            <div>
+                <h1 class="text-sm font-extrabold tracking-tight text-white leading-none">SAMZ TOOLS</h1>
+                <span class="text-[11px] text-cyan-400 font-medium">SAMZ STORE33 Digital Suite</span>
+            </div>
+        </div>
+
+        <!-- Auth Action Button -->
+        <div id="authHeaderArea">
+            <button onclick="openGoogleLoginModal()" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-slate-100 active:scale-95 transition text-xs font-bold text-slate-900 shadow-md flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.54-1.14 2.85-2.4 3.72v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.22z"/>
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                </svg>
+                Login Google
+            </button>
+        </div>
+    </header>
+
+    <!-- Status Banner (Guest vs Logged In) -->
+    <div id="statusBanner" class="mx-4 mt-4 p-3.5 rounded-2xl bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-transparent border border-amber-500/30 flex items-start gap-3">
+        <div class="p-2 rounded-xl bg-amber-500/20 text-amber-400 shrink-0 mt-0.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </div>
+        <div class="flex-1">
+            <p class="text-xs font-bold text-amber-300">Mode Pengunjung (Hanya Lihat)</p>
+            <p class="text-[11px] text-slate-300 mt-0.5 leading-relaxed">
+                Kamu bisa melihat semua tools, tapi belum bisa memakainya. Cukup <span class="text-white font-semibold underline cursor-pointer" onclick="openGoogleLoginModal()">1 kali klik Login Google</span> tanpa isi formulir pendaftaran.
+            </p>
+        </div>
+    </div>
+
+    <!-- Quick Links Hub: 19 Crypto QR + Saweria + Portofolio -->
+    <section class="mx-4 mt-3.5 space-y-2.5">
+        <!-- Row 1: 19 Crypto Wallet + QR -->
+        <div class="p-3.5 rounded-2xl bg-gradient-to-br from-indigo-900/50 via-slate-800/70 to-cyan-900/40 border border-indigo-500/30 shadow-lg">
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-300 shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-xs font-bold text-white">Donasi Aset Kripto</span>
+                            <span class="px-1.5 py-0.5 text-[9px] font-bold rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">19 KOIN + QR</span>
+                        </div>
+                        <p class="text-[11px] text-slate-300 mt-0.5">TON, BTC, ETH, SOL, USDT & 14 jaringan lainnya</p>
+                    </div>
+                </div>
+                <a id="linkCryptoBtn" href="https://all-wallet-crypto-samzstore.vercel.app/" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 active:scale-95 transition text-slate-950 font-extrabold text-[11px] shrink-0 shadow-md shadow-cyan-500/20">
+                    Buka QR ↗
+                </a>
+            </div>
+        </div>
+
+        <!-- Row 2: Saweria & Portofolio Grid (2 Columns in Portrait) -->
+        <div class="grid grid-cols-2 gap-2.5">
+            <!-- Saweria Link Card -->
+            <a id="linkSaweriaBtn" href="https://saweria.co/abdsamzz" target="_blank" rel="noopener noreferrer" class="p-3 rounded-2xl bg-gradient-to-br from-amber-500/15 to-yellow-600/10 border border-amber-500/30 hover:border-amber-400/60 active:scale-[0.98] transition flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-base shrink-0">
+                        ☕
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-xs font-extrabold text-amber-300 truncate">Saweria</p>
+                        <p class="text-[10px] text-slate-300 truncate">QRIS / E-Wallet / Bank</p>
+                    </div>
+                </div>
+                <span class="text-amber-300 text-xs font-bold shrink-0">↗</span>
+            </a>
+
+            <!-- Portofolio Link Card -->
+            <a id="linkPortfolioBtn" href="https://samzstore33.vercel.app/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-2xl bg-gradient-to-br from-purple-500/15 to-indigo-600/10 border border-purple-500/30 hover:border-purple-400/60 active:scale-[0.98] transition flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-base shrink-0">
+                        🌐
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-xs font-extrabold text-purple-300 truncate">Portofolio</p>
+                        <p class="text-[10px] text-slate-300 truncate">Profil & Karya</p>
+                    </div>
+                </div>
+                <span class="text-purple-300 text-xs font-bold shrink-0">↗</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Search & Filter Section -->
+    <div class="px-4 mt-4">
+        <div class="relative">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input type="text" id="searchInput" oninput="renderTools()" placeholder="Cari tools (QR, Password, JSON, Base64...)" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 transition">
+        </div>
+
+        <!-- Category Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto py-3 no-scrollbar" id="categoryTabs">
+            <button onclick="setCategory('all')" data-cat="all" class="cat-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white whitespace-nowrap">Semua (10)</button>
+            <button onclick="setCategory('generator')" data-cat="generator" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800/80 text-slate-300 hover:bg-slate-700 whitespace-nowrap">Generator</button>
+            <button onclick="setCategory('developer')" data-cat="developer" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800/80 text-slate-300 hover:bg-slate-700 whitespace-nowrap">Developer</button>
+            <button onclick="setCategory('text')" data-cat="text" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800/80 text-slate-300 hover:bg-slate-700 whitespace-nowrap">Teks & Utilitas</button>
+            <button onclick="setCategory('links')" data-cat="links" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800/80 text-slate-300 hover:bg-slate-700 whitespace-nowrap">Donasi & Profil</button>
+        </div>
+    </div>
+
+    <!-- Tools List (Portrait Single-Column Cards) -->
+    <main class="px-4 space-y-3" id="toolsContainer">
+        <!-- Rendered dynamically by JS -->
+    </main>
+
+    <!-- Bottom Navigation Bar (4 Tabs: Katalog, 19 Crypto, Saweria, Portofolio) -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] glass-card border-t border-slate-800/90 px-3 py-2 flex items-center justify-around z-30">
+        <button onclick="scrollToTop()" class="flex flex-col items-center gap-1 text-indigo-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            <span class="text-[10px] font-semibold">Tools</span>
+        </button>
+
+        <a href="https://all-wallet-crypto-samzstore.vercel.app/" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1 text-cyan-400 hover:text-cyan-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+            <span class="text-[10px] font-semibold">19 Crypto</span>
+        </a>
+
+        <a href="https://saweria.co/abdsamzz" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1 text-amber-400 hover:text-amber-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            <span class="text-[10px] font-semibold">Saweria</span>
+        </a>
+
+        <a href="https://samzstore33.vercel.app/" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1 text-purple-400 hover:text-purple-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+            <span class="text-[10px] font-semibold">Portofolio</span>
+        </a>
+    </nav>
+</div>
+
+<!-- MODAL 1: 1-CLICK GOOGLE LOGIN (NO REGISTRATION FORM) -->
+<div id="googleAuthModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-[390px] rounded-3xl bg-slate-900 border border-slate-700/80 p-5 shadow-2xl">
+        <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base font-extrabold text-white">Masuk Instan dengan Google</h2>
+            <button onclick="closeGoogleLoginModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white">✕</button>
+        </div>
+
+        <p id="googleModalDesc" class="text-xs text-slate-300 mb-4 leading-relaxed">
+            Tanpa isi formulir atau buat password. Cukup 1 klik akun Google untuk langsung membuka dan memakai semua tools.
+        </p>
+
+        <!-- 1-Click Google Trigger Button -->
+        <button onclick="triggerOneClickGoogle()" class="w-full py-3 px-4 rounded-2xl bg-white hover:bg-slate-100 active:scale-[0.99] transition text-slate-900 font-bold text-xs flex items-center justify-center gap-2.5 shadow-lg">
+            <svg class="w-4 h-4" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.54-1.14 2.85-2.4 3.72v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.22z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+            </svg>
+            <span>Lanjutkan dengan Google (1 Klik)</span>
+        </button>
+
+        <p class="text-[10px] text-slate-500 text-center mt-3 leading-relaxed">
+            Jika <code class="text-slate-400">GOOGLE_CLIENT_ID</code> di <code class="text-slate-400">app.js</code> belum diisi, tombol ini akan memakai simulasi 1-klik Google agar tetap bisa langsung dicoba.
+        </p>
+    </div>
+</div>
+
+<!-- MODAL 2: ACTIVE TOOL WORKSPACE -->
+<div id="toolWorkspaceModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/85 backdrop-blur-sm">
+    <div class="w-full max-w-[480px] max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-slate-900 border-t sm:border border-slate-700 p-5 shadow-2xl">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div>
+                <span id="wsCategory" class="text-[10px] font-bold uppercase tracking-wider text-indigo-400">CATEGORY</span>
+                <h3 id="wsTitle" class="text-base font-extrabold text-white">Nama Tool</h3>
+            </div>
+            <button onclick="closeWorkspace()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center">✕</button>
+        </div>
+        <div id="wsBody" class="py-4 space-y-4"></div>
+    </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-emerald-600 text-white text-xs font-semibold shadow-xl">
+    Berhasil!
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
